@@ -332,19 +332,28 @@
 
   /* ---------- Unread mail stands out ----------
      Placed before the starred rules: an unread starred mail stays Purple. */
-  #threadTree [is="tree-view-table-body"] > tr.table-layout[data-properties~="unread"]:not(.selected) {
+  /* A collapsed thread whose replies include unread mail (hasUnread) gets
+     the same treatment, so the unread reply is not hidden by the fold. */
+  #threadTree [is="tree-view-table-body"] > tr.table-layout:is([data-properties~="unread"], .children.collapsed[data-properties~="hasUnread"]):not(.selected) {
     background-color: var(--hpe-unread-row) !important;
   }
 
-  #threadTree [is="tree-view-table-body"] > tr.table-layout[data-properties~="unread"] > td:first-child {
+  #threadTree [is="tree-view-table-body"] > tr.table-layout:is([data-properties~="unread"], .children.collapsed[data-properties~="hasUnread"]) > td:first-child {
     box-shadow: inset 4px 0 0 var(--hpe-unread-edge) !important;
   }
 
-  #threadTree [is="tree-view-table-body"] > tr.table-layout[data-properties~="unread"]:not([data-properties~="tagged"]) {
+  #threadTree [is="tree-view-table-body"] > tr.table-layout:is([data-properties~="unread"], .children.collapsed[data-properties~="hasUnread"]):not([data-properties~="tagged"]) {
     color: var(--cl-text) !important;
   }
 
-  #threadTree[rows="thread-card"] tr.card-layout[data-properties~="unread"]:not(.selected) .card-container {
+  /* Thunderbird underlines a collapsed thread with unread replies; the row
+     colour says it now, so keep only its bold. */
+  #threadTree [is="tree-view-table-body"] > tr.table-layout.children.collapsed[data-properties~="hasUnread"] :where(td, .subject-line) {
+    text-decoration: none !important;
+    font-weight: 700 !important;
+  }
+
+  #threadTree[rows="thread-card"] tr.card-layout:is([data-properties~="unread"], .children.collapsed[data-properties~="hasUnread"]):not(.selected) .card-container {
     background-color: var(--hpe-unread-row) !important;
   }
 
