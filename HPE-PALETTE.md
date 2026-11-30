@@ -38,6 +38,7 @@ tuned for text contrast. Each value in `src/hpe.css` names its token.
 | Selected message | Green 700 `#068667` (darker HPE Green, readable with white text) | Jade Green `#05CC93` |
 | Folder icons, green text | Green 800 `#006750` | Jade Green `#05CC93` |
 | Unread markers (dot in the list, unread counts) | Purple `#7764FC` | Purple 200 `#9B84FC` |
+| Unread mail row | Blue `#0070F8` at 14% on white, 4px Blue edge | Blue at 30% on Midnight, Blue 200 `#65AEF9` edge |
 | New-mail stars | Cyan `#62E5F6`, Blue `#0070F8` outline | same |
 | Starred mail (table view) | Purple `#7764FC` row, white text, Jade Green `#05CC93` star | same |
 | Starred mail (card view) | Purple tint, Jade Green star | same |
